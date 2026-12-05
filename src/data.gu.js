@@ -34,4 +34,4 @@ export const venue = {
 };
 
 const captions = ["હંમેશા સાથે", "પ્રેમનો નૃત્ય", "હાથમાં હાથ", "રાજવી પળ", "પ્રેમભર્યું આલિંગન", "ફુવારા પાસે", "તારી સામે", "છૂપી નજરો", "સાથે સાથે", "મારો હાથ પકડજે", "એકબીજામાં ખોવાયેલા"];
-export const gallery = en.gallery.map((g, i) => ({ ...g, caption: captions[i] ?? g.caption }));
+export const gallery = en.gallery.map((g, i) => ({ ...g, caption: captions[i] ?? g.caption, hideCaption: true }));

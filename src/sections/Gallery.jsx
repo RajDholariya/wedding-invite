@@ -91,7 +91,7 @@ function Lightbox({ photos, index, onClose, onStep }) {
           onClick={(e) => e.stopPropagation()}
         >
           <img src={photo.src} alt={photo.caption} className="max-h-[70vh] w-full object-cover" />
-          <figcaption className="br-script mt-3 text-center text-3xl text-br-primary-fg md:text-4xl">{photo.caption}</figcaption>
+          <figcaption className="br-script mt-3 text-center text-3xl text-br-primary-fg md:text-4xl">{!photo.hideCaption && photo.caption}</figcaption>
         </motion.figure>
       </AnimatePresence>
       {photos.length > 1 && (
@@ -179,7 +179,7 @@ function Polaroid({ g, i, d, onPick }) {
                 )}
               </AnimatePresence>
             </button>
-            <figcaption className="br-script mt-2 truncate text-center text-2xl leading-tight text-br-primary-fg md:text-3xl">{g.caption}</figcaption>
+            <figcaption className="br-script mt-2 truncate text-center text-2xl leading-tight text-br-primary-fg md:text-3xl">{g.hideCaption ? "\u00a0" : g.caption}</figcaption>
           </motion.figure>
         </motion.div>
       </div>
