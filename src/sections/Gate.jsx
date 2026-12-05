@@ -94,9 +94,9 @@ export default function Gate({ first, second, onOpen, onStart }) {
     <motion.img
       src={g[side].image}
       alt=""
-      className="absolute max-w-none"
+      className="absolute max-w-none will-change-transform"
       style={{ ...g[side].box, transformOrigin: `${side} center` }}
-      animate={opening ? { rotateY: side === "left" ? 88 : -88, filter: "brightness(0.45)" } : { rotateY: 0, filter: "brightness(1)" }}
+      animate={opening ? { rotateY: side === "left" ? 88 : -88 } : { rotateY: 0 }}
       transition={{ duration: T.swing, delay: T.swingAt, ease: [0.5, 0, 0.2, 1] }}
     />
   );
@@ -267,22 +267,22 @@ export default function Gate({ first, second, onOpen, onStart }) {
         </motion.div>
       )}
       {/* full-resolution garden fades in over the push, so the 5.5x zoom never shows enlarged pixels;
-          it ends on the hero's first frame (scale 1.35, blur 8px) for a seamless hand-off */}
+          it ends on the hero's first frame (scale 1.12) for a seamless hand-off */}
       {g && opening && (
         <motion.div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-1/2"
           style={coverBox(g.reveal.aspect)}
-          initial={{ opacity: 0, filter: "blur(16px)" }}
-          animate={{ opacity: 1, filter: "blur(8px)" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: T.done - T.pushAt - 0.5, delay: T.pushAt + 0.5, ease: "easeInOut" }}
         >
           <motion.img
             src={g.reveal.image}
             alt=""
-            className="absolute inset-0 h-full w-full"
-            initial={{ scale: 1.9 }}
-            animate={{ scale: 1.35 }}
+            className="absolute inset-0 h-full w-full will-change-transform"
+            initial={{ scale: 1.6 }}
+            animate={{ scale: 1.12 }}
             transition={{ duration: T.done - T.pushAt - 0.5, delay: T.pushAt + 0.5, ease: [0.2, 0, 0.2, 1] }}
           />
         </motion.div>

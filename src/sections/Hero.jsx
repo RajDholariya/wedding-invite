@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { Flourish, Letters, Rule, Wipe, Words, ease, easeSoft, fadeUp } from "../motion.jsx";
+import { Flourish, Letters, Rule, Wipe, Words, ease, fadeUp } from "../motion.jsx";
 import { HeartAmp, coverBox, useGateLayout } from "./Gate.jsx";
 import { useT } from "../i18n.jsx";
 
@@ -113,19 +113,16 @@ export default function Hero({ sectionRef, first, second, shortDate, dateLabel, 
             <motion.div
               className="absolute inset-0"
               style={{ y: imageY }}
-              initial={{ filter: "blur(8px)" }}
-              animate={{ filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-              transition={{ duration: 2.4, ease: easeSoft }}
             >
               <motion.img
                 src={g.reveal.image}
                 alt={revealAlt}
                 ref={(el) => el?.complete && onReady?.()}
                 onLoad={() => onReady?.()}
-                className="absolute inset-0 h-full w-full"
-                initial={{ scale: 1.35 }}
-                animate={{ scale: [1.35, 1, 1.05] }}
-                transition={{ duration: 18, times: [0, 0.18, 1], ease: [easeSoft, "easeInOut"] }}
+                className="absolute inset-0 h-full w-full will-change-transform"
+                initial={{ scale: 1.12 }}
+                animate={{ scale: [1.12, 1, 1.04] }}
+                transition={{ duration: 18, times: [0, 0.25, 1], ease: [[0.25, 0.1, 0.25, 1], "easeInOut"] }}
               />
             </motion.div>
             <motion.div className="absolute inset-0" style={{ y: textY, opacity: textOpacity }}>
